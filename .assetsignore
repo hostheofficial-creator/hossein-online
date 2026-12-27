@@ -1,0 +1,7 @@
+# Not part of the public website
+.*
+README.md
+facts/
+worker/
+node_modules/
+wrangler.jsonc

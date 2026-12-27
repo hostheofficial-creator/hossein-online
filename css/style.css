@@ -1,0 +1,298 @@
+@font-face {
+  font-family: Jost; src: url(../fonts/jost.woff2) format('woff2');
+  font-weight: 100 900; font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --space: #050609;
+  --white: #f6f5f3;
+  --gray: #b4b8c2;
+  --steel: #7f8694;
+  --accent: #ff8a2b;
+  --glow: 255 128 32;
+  --side: clamp(1.25rem, 5vw, 6rem);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--space); }
+/* From page to page: a soft change instead of a hard cut, where the browser can do it */
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: .35s; }
+body { margin: 0; color: var(--white); font: 400 1.125rem/1.6 Jost, Futura, 'Century Gothic', sans-serif; overflow-x: clip; }
+a { color: inherit; }
+.nb { white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 4px; }
+
+/* Background */
+#sky { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; display: block; }
+.no-sky body {
+  background: radial-gradient(60% 70% at 25% 50%, #3a1c08 0, transparent 70%),
+    radial-gradient(50% 60% at 95% 10%, #232836 0, transparent 70%), var(--space) fixed;
+}
+.no-sky #sky { display: none; }
+
+/* Top line */
+header {
+  position: fixed; inset: 0 0 auto; z-index: 2; padding: clamp(1rem, 2.6vh, 2rem) var(--side);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.name { font-size: 1.375rem; font-weight: 500; text-decoration: none; }
+.language { display: flex; padding: 3px; border: 1px solid rgb(255 255 255 / .34); border-radius: 9px; background: rgb(10 11 16 / .72); }
+.language > * { padding: .4rem .8rem; line-height: 1.5rem; border-radius: 6px; color: #d5d8df; text-decoration: none; transition: background .25s; }
+.language a:hover { color: var(--white); background: rgb(255 255 255 / .1); }
+.language [aria-current] { color: #0b0c10; background: #eceef2; font-weight: 500; }
+
+.quick { display: flex; gap: .25rem; margin-left: auto; margin-right: clamp(1rem, 3vw, 3rem); }
+.quick a { padding: .5rem .75rem; line-height: 1.5rem; color: var(--gray); text-decoration: none; }
+.quick a:hover, .quick [aria-current] { color: var(--white); }
+
+/* Chapters */
+.chapter {
+  --side-colour: #ffb066; --node: #ffc78a; --edge: #ff9d4a;
+  position: relative; min-height: 100vh; min-height: 100svh;
+  padding: 6.5rem var(--side) 7rem; display: grid; align-items: center; overflow-x: clip;
+}
+[data-colour=blue] { --glow: 52 104 255; --side-colour: #7ea6ff; --node: #b4caff; --edge: #5b8cff; --accent: #7ea6ff; }
+[data-colour=gold] { --glow: 255 158 52; }
+[data-colour=green] { --glow: 40 205 110; --side-colour: #6fe0a0; --node: #b2f3cd; --edge: #3fcb80; --accent: #6fe0a0; }
+[data-colour=white] { --glow: 120 150 255; --side-colour: #b3c2ff; --node: #dfe5ff; }
+.pair {
+  width: 100%; max-width: 100rem; margin-inline: auto; display: grid; align-items: center;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); column-gap: clamp(3rem, 7vw, 9rem);
+}
+h1, h2, h3 { margin: 0; font-weight: 300; line-height: 1.02; letter-spacing: -.022em; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, min(6vw, 11.5vh), 7.5rem); }
+h2 { font-size: clamp(2.375rem, min(4.5vw, 8.6vh), 5.75rem); line-height: 1.05; }
+.text p { max-width: 36rem; margin: clamp(1.25rem, 3.4vh, 2.25rem) 0 0; font-size: clamp(1.125rem, 1.3vw, 1.4375rem); line-height: 1.5; color: #dfe1e6; }
+
+/* The chapter that comes into view rises softly into place */
+.alive .pair > *, .alive .next .text { transition: opacity .9s .1s, transform 1.1s .1s cubic-bezier(.2, .7, .2, 1); }
+.alive :is(.picture, .text) { will-change: transform, opacity; }
+.alive .chapter:not(.here) :is(.pair > *, .text) { opacity: .15; transform: translateY(2.5rem); }
+
+/* Buttons: dark glass with a glowing edge in the colour of the chapter.
+   A circuit line leaves the button and ends in a light point, like in the Helios picture */
+.buttons { --trail: 3.5rem; margin-top: clamp(1.5rem, 4.2vh, 2.75rem); display: flex; flex-wrap: wrap; gap: 1rem var(--trail); }
+.button {
+  position: relative; padding: .95rem 1.75rem; font: 500 1.125rem/1.4 Jost, sans-serif; color: #fff; cursor: pointer; text-decoration: none;
+  border: 1.5px solid var(--side-colour); border-radius: 8px;
+  background: linear-gradient(rgb(var(--glow) / .20), rgb(var(--glow) / .42)), #0a0b10;
+  box-shadow: 0 0 28px rgb(var(--glow) / .38), inset 0 0 18px rgb(var(--glow) / .22);
+  transition: background-color .3s, box-shadow .3s;
+}
+.button:has(i) { z-index: 1; }
+.button i { position: absolute; left: 100%; top: 50%; width: var(--trail); height: 1.5px; margin-top: -.75px; background: var(--side-colour); box-shadow: 0 0 8px 1px rgb(var(--glow) / .55); pointer-events: none; }
+.button i::after { content: ''; position: absolute; right: -.3rem; top: 50%; width: .6rem; height: .6rem; transform: translateY(-50%); border-radius: 50%; background: #0b0a0c; box-shadow: 0 0 0 2px var(--node), 0 0 0 6px rgb(var(--glow) / .28); transition: background .3s, box-shadow .3s; }
+.button:hover { background-color: rgb(var(--glow)); box-shadow: 0 0 48px rgb(var(--glow) / .7), inset 0 0 18px rgb(var(--glow) / .4); }
+.button:hover i::after { background: #fff; box-shadow: 0 0 0 2px #fff, 0 0 18px 6px rgb(var(--glow) / .8); }
+.ghost { border-color: rgb(255 255 255 / .38); background: rgb(10 11 16 / .72); box-shadow: none; }
+.ghost:hover { border-color: #fff; background: rgb(10 11 16 / .72); box-shadow: 0 0 34px rgb(var(--glow) / .45); }
+.button:active { transform: translateY(1px); }
+
+/* The opening: stars write a greeting and draw the story (js/stars.js) */
+[data-colour=warm] { --glow: 255 138 44; }
+.opening { text-align: center; align-content: center; justify-items: center; grid-template-columns: minmax(0, 1fr); row-gap: clamp(1rem, 4vh, 3rem); }
+.stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sketch { width: min(88vw, 86vh, 62rem); aspect-ratio: 2; }
+.sketch svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sketch path { fill: none; stroke: #ffc98c; stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; } .sketch g { filter: drop-shadow(0 0 2px rgb(var(--glow))); }
+.sketch .fine { stroke-width: .35; opacity: .6; } .sketch .fill { display: none; }
+.sketch g + g { display: none; } .starry .sketch svg { visibility: hidden; }
+.opening .text { position: relative; }
+.opening h1 { font-size: clamp(2.5rem, min(4.6vw, 8.6vh), 6rem); }
+.opening .says { display: grid; max-width: none; margin-top: clamp(.6rem, 1.8vh, 1.25rem); font-size: clamp(1.25rem, 1.75vw, 2rem); }
+.says span { grid-area: 1 / 1; text-wrap: balance; opacity: 0; translate: 0 .5rem; transition: opacity .4s, translate .4s; }
+.says .on { opacity: 1; translate: 0; transition-delay: .2s; }
+.opening .buttons { justify-content: center; }
+/* What moves is already there and moving while the page glides to it */
+.alive .chapter:not(.here) .picture.turning { opacity: 1; }
+
+/* Pictures. The empty place keeps its size, so the real picture drops straight in */
+.picture { position: relative; margin: 0; justify-self: center; height: min(68vh, 50rem, 50vw); aspect-ratio: 4 / 5; }
+/* The portrait is small on purpose, and the text moves closer to it */
+#koch .picture { height: min(27.5vh, 20.25rem, 20.25vw); } #koch .photo img { object-position: 50% 0; }
+@media (min-width: 851px) { #koch .pair { grid-template-columns: auto minmax(0, 46rem); justify-content: center; column-gap: clamp(6rem, 10vw, 13rem); } }
+.wide { height: auto; width: min(100%, 84vh); aspect-ratio: 600 / 440; }
+.wide .photo { inset: 3% 2%; }
+#syssnap .wide { aspect-ratio: 640 / 376; width: min(93%, 118vh); justify-self: start; }
+.right .picture { order: 2; }
+@media (min-width: 851px) { #syssnap .pair { grid-template-columns: minmax(0, 10fr) minmax(0, 13fr); } }
+.photo {
+  position: absolute; inset: 2.4% 3%; border-radius: 6px; overflow: hidden; display: grid; place-items: center; color: var(--steel); font-size: 1rem;
+  background: radial-gradient(75% 55% at 50% 104%, rgb(var(--glow) / .34), transparent 72%), linear-gradient(#0b0c11, #0c0c0f);
+}
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.picture svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+figcaption { position: absolute; top: calc(100% + 1rem); right: 0; color: var(--gray); font-size: 1rem; text-shadow: 0 0 3px #000, 0 0 10px #000, 0 0 18px #000; }
+.wire { fill: none; stroke: var(--side-colour); stroke-width: 1.6; }
+.halo { fill: none; stroke: rgb(var(--glow)); stroke-width: 7; opacity: .2; }
+.ring { fill: rgb(var(--glow) / .22); }
+.node { fill: #0b0a0c; stroke: var(--node); stroke-width: 2.4; }
+.edge { fill: none; stroke: var(--edge); stroke-width: 1.4; }
+.shine { opacity: 0; }
+.pulse { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 14 600; stroke-dashoffset: 14; animation: run 6s linear infinite; }
+.pulse:nth-of-type(2n) { animation-delay: -2.3s; animation-duration: 7.5s; }
+.pulse:nth-of-type(3n) { animation-delay: -4.1s; animation-duration: 8.5s; }
+@keyframes run { 45%, 100% { stroke-dashoffset: -590; } }
+.paused .pulse, .gliding .pulse, .chapter:not(.here) .pulse { animation-play-state: paused; }
+
+/* Drawn pictures: text and lines */
+.frame text { font: 400 17px Jost, sans-serif; fill: var(--white); }
+.frame .strong { font-weight: 600; }
+.frame .small { font-size: 15px; }
+.frame .dim { fill: #a3a9b6; }
+.rule { fill: none; stroke: rgb(255 255 255 / .13); }
+.line { fill: none; stroke: var(--side-colour); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1; }
+.second { stroke: #a3a9b6 !important; }
+
+/* The machine: gears, green lines and the Telegram channel in one silver frame. The moving part is js/gears.js */
+#automationen .photo { background: linear-gradient(118deg, rgb(255 255 255 / .075) 46%, transparent 46.3%), radial-gradient(85% 70% at 46% 108%, rgb(28 128 74 / .42), transparent 72%), linear-gradient(#15191b, #080d0b); }
+.machine { position: absolute; left: -13.3333%; top: -12.7273%; width: 126.6667%; height: 124.5455%; pointer-events: none; }
+.turning .frame .gears-still { display: none; }
+.frame .node.second { stroke: #8fa79a !important; }
+.chat { fill: #0d1916; stroke: rgb(111 224 160 / .62); stroke-width: 1.6; } .chat-head { fill: #17241f; } .face { fill: none; stroke: #6fe0a0; stroke-width: 1.4; }
+.said { fill: #1d2f29; } .photo-back { fill: #e6e9ee; } .frame .tiny { font-size: 13.5px; } .frame .price { font-size: 25px; font-weight: 600; } .frame .far .strong { font-size: 17px; }
+
+/* Helios: the picture melts into the galaxy behind it */
+.round { height: min(76vh, 52rem, 46vw); aspect-ratio: 1; }
+/* The current on the Helios picture: js/emblem.js */
+.current { position: absolute; left: -8%; top: -8%; width: 116%; height: 116%; pointer-events: none; }
+.round img { width: 100%; height: 100%; display: block; -webkit-mask: radial-gradient(closest-side, #000 86%, transparent); mask: radial-gradient(closest-side, #000 86%, transparent); }
+.ask { margin-top: clamp(1.25rem, 3.6vh, 2.25rem); max-width: 36rem; display: flex; align-items: center; border-radius: 8px; background: rgb(10 11 16 / .72); box-shadow: inset 0 0 0 1px rgb(255 190 110 / .75), 0 0 30px rgb(var(--glow) / .22); padding: .35rem .5rem .35rem .4rem; }
+.ask input { flex: 1; padding: .8rem 1.1rem; font: 400 1.125rem/1.4 Jost, sans-serif; color: var(--white); background: none; border: 0; opacity: 1; }
+.ask input::placeholder { color: #cfd2da; opacity: 1; }
+.ask button { font: 500 1.0625rem/1.4 Jost, sans-serif; color: #1d1206; background: linear-gradient(#ffc46b, #f09a35); border: 0; border-radius: 6px; padding: .6rem 1.2rem; cursor: pointer; }
+
+/* What comes next: a road of light with three stations */
+.next { text-align: center; }
+.next .text { width: 100%; max-width: 84rem; margin-inline: auto; }
+.next .buttons { justify-content: center; }
+.next .button + .ghost + .ghost { margin-left: calc(1rem - var(--trail)); }
+.next p { margin-inline: auto; }
+.road { list-style: none; margin: clamp(2.5rem, 9vh, 6rem) 0 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+.road::before { content: ''; position: absolute; top: .7rem; left: 50%; width: 100vw; height: 2px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, #ff9a3d 18%, #ff9a3d 24%, #5b8cff 48%, #5b8cff 54%, #3fcb80 78%, #3fcb80 84%, transparent); box-shadow: 0 0 22px 2px rgb(150 170 255 / .35); }
+.road li { --c: 255 138 43; position: relative; }
+.road li:nth-child(2) { --c: 91 140 255; }
+.road li:nth-child(3) { --c: 63 203 128; }
+.road i { display: block; width: 1.5rem; height: 1.5rem; margin: 0 auto 1.75rem; border-radius: 50%; background: #fff; border: 5px solid rgb(var(--c)); box-shadow: 0 0 0 9px rgb(var(--c) / .2), 0 0 34px 8px rgb(var(--c) / .5); }
+.road h3 { font-size: clamp(1.5rem, 2vw, 2.25rem); font-weight: 400; line-height: 1.15; }
+.road p { max-width: 21rem; margin-top: .75rem; font-size: clamp(1.0625rem, 1.15vw, 1.25rem); }
+
+/* What comes next, at the lower edge */
+.hint {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: .3rem; white-space: nowrap;
+  color: var(--gray); text-decoration: none; font-size: 1.0625rem; padding: .5rem 1rem;
+}
+.hint::after { content: ''; display: block; width: 1px; height: 1.5rem; margin: .4rem auto 0; background: linear-gradient(var(--then), transparent); }
+.hint b { font-weight: 500; color: var(--then); }
+.hint:hover { color: var(--white); }
+#start { --then: #ffc98c; } #koch { --then: #a9c2ff; } #syssnap { --then: #ffc98c; } #helios { --then: #8ce8b4; } #automationen { --then: #dfe5ff; }
+
+/* The way through the page: one light point per chapter */
+.dots { position: fixed; z-index: 2; right: clamp(.4rem, 1.2vw, 1.4rem); top: 50%; transform: translateY(-50%); display: grid; }
+.dots::before { content: ''; position: absolute; right: calc(1.25rem - .5px); top: 1.25rem; bottom: 1.25rem; width: 1px; background: rgb(255 255 255 / .28); }
+.dots a { position: relative; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; text-decoration: none; }
+.dots a::after { content: ''; width: .65rem; height: .65rem; border-radius: 50%; background: #0b0c10; border: 1.5px solid #aab0bd; transition: background .4s, box-shadow .4s; }
+.dots a:hover::after { background: #aab0bd; }
+.dots [aria-current]::after { background: #fff; border-color: #fff; box-shadow: 0 0 0 5px rgb(255 255 255 / .16), 0 0 16px 3px rgb(255 255 255 / .5); }
+.dots span { position: absolute; right: 100%; white-space: nowrap; padding: .3rem .8rem; border-radius: 6px; background: #14161c; color: var(--white); font-size: 1rem; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.dots a:is(:hover, :focus-visible) span { opacity: 1; }
+#motion {
+  position: fixed; z-index: 2; bottom: 1.1rem; right: var(--side); font: 400 1rem/1.5 Jost, sans-serif; padding: .55rem 0;
+  color: var(--gray); background: none; border: 0; cursor: pointer;
+}
+#motion:hover { color: var(--white); }
+
+/* Low windows: a little tighter, so that every chapter still fits */
+@media (max-height: 760px) and (min-width: 851px) {
+  .chapter { padding-block: 4.25rem 4.75rem; }
+  h2 { font-size: min(4.2vw, 7.6vh); }
+  .text p { font-size: 1.0625rem; margin-top: 1rem; }
+  .buttons, .ask { margin-top: 1rem; }
+  .button { padding-block: .75rem; }
+  .ask input { padding-block: .55rem; }
+}
+/* The menu of the phone version */
+.open, #drawer:not(:popover-open), .tall, .near { display: none; }
+.open i, .open i::before { display: block; width: 1.5rem; height: 1.5px; background: var(--white); transition: rotate .3s, translate .3s; }
+.open i::before { content: ''; translate: 0 .5rem; }
+.open i { translate: 0 -.25rem; }
+.shut i { rotate: 45deg; translate: 0; } .shut i::before { rotate: 90deg; translate: 0; }
+#drawer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 5rem var(--side) 2rem; color: var(--white); background: rgb(5 6 9 / .975); overflow-y: auto; opacity: 0; transition: opacity .3s, display .3s allow-discrete, overlay .3s allow-discrete; }
+#drawer:popover-open { display: flex; flex-direction: column; opacity: 1; }
+@starting-style { #drawer:popover-open { opacity: 0; } }
+#drawer ul { list-style: none; margin: auto 0; padding: 0; }
+#drawer a { display: block; padding: .45rem 0; font-size: clamp(1.625rem, 4.6svh, 2.25rem); font-weight: 300; line-height: 1.3; text-decoration: none; color: #d5d8df; }
+#drawer [aria-current] { color: var(--white); box-shadow: -1.25rem 0 0 -1.1rem var(--accent); }
+.motion { align-self: start; margin-top: 1.5rem; padding: .7rem 0; font: 400 1.0625rem/1.4 Jost, sans-serif; color: var(--gray); background: none; border: 0; cursor: pointer; }
+.shut { position: absolute; top: .5rem; right: calc(var(--side) - .65rem); }
+
+/* Phones and tablets: one swipe, one chapter */
+.snap { scroll-snap-type: y mandatory; }
+.snap .chapter { scroll-snap-align: start; scroll-snap-stop: always; }
+
+/* Small pictures show a simpler chart with large text */
+@media (max-width: 1100px) {
+  .frame .near { display: inline; } .frame .far { display: none; }
+  .frame .near text { font-size: 34px; } .frame .near .small { font-size: 30px; } .frame .near .big { font-size: 38px; font-weight: 600; }
+}
+
+/* Phones: the picture is smaller and stands left or right, so the storm shows beside it. The text is below, near the thumb */
+@media (max-width: 850px) {
+  :root { --side: clamp(1.25rem, 6vw, 3.5rem); }
+  header { padding: .5rem calc(var(--side) - .65rem) .5rem var(--side); gap: .5rem; }
+  .open { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; background: none; border: 0; cursor: pointer; }
+  .name { padding: .4rem 0; margin-right: auto; }
+  header::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -1.25rem; background: linear-gradient(rgb(5 6 9 / .95) 50%, transparent); pointer-events: none; }
+  .sheet header::before { display: none; }
+  .quick, #motion { display: none; }
+  .language > * { padding: .3rem .6rem; font-size: 1rem; }
+
+  .chapter { padding: 4.5rem var(--side) 3.75rem; align-items: stretch; }
+  .pair { grid-template-columns: minmax(0, 1fr) !important; align-content: space-evenly; row-gap: 1.5rem; }
+  .right .picture { order: 0; }
+  .picture { height: min(37svh, 88vw, 28rem); justify-self: start; margin-left: 7vw; }
+  #koch .picture { height: min(28.8svh, 48.6vw, 18rem); margin-left: 12vw; }
+  .wide, #syssnap .wide { height: auto; width: min(74vw, 50svh, 34rem); }
+  .right .picture, #syssnap .picture { justify-self: end; margin: 0 3vw 0 0; }
+  .round { height: min(35svh, 74vw, 30rem); margin-left: -1vw; }
+  figcaption { font-size: .9375rem; top: calc(100% + .7rem); }
+  h1 { font-size: clamp(2.125rem, 10.4vw, 4rem); }
+  h2 { font-size: clamp(1.875rem, 8.7vw, 3.5rem); }
+  .text p { margin-top: .9rem; font-size: clamp(1.125rem, 2.5vw, 1.375rem); line-height: 1.45; }
+  .buttons { --trail: 3rem; margin-top: 1.35rem; gap: .75rem var(--trail); }
+  .button { padding: .8rem 1.35rem; }
+  .buttons:has(.ghost) { gap: .75rem; } .buttons:has(.ghost) .button { padding-inline: 1.05rem; } .buttons:has(.ghost) i { display: none; }
+  .ask { margin-top: 1.1rem; padding: .1rem .25rem; } .ask input { width: 100%; padding: .65rem .9rem; text-overflow: ellipsis; font-size: 1.0625rem; }
+  .hint { bottom: .1rem; font-size: 1rem; } .hint::after { height: .8rem; margin-top: .2rem; }
+
+  .opening { align-content: space-evenly; row-gap: 0; padding-bottom: 4.5rem; } .sketch { width: min(100%, 74svh, 34rem); } .opening h1 { font-size: clamp(2.125rem, 10vw, 4rem); } .opening .says { font-size: clamp(1.1875rem, 5vw, 1.625rem); line-height: 1.35; min-height: 2.7em; align-items: start; }
+  .next { text-align: left; } .next .text { display: grid; align-content: space-evenly; } .next p { margin-inline: 0; } .next .buttons { justify-content: start; } .next .button + .ghost + .ghost { margin: 0; }
+  .road { margin: 1.5rem 0 0; grid-template-columns: minmax(0, 1fr); gap: clamp(1.25rem, 4svh, 2.5rem); }
+  .road::before { left: .55rem; top: .6rem; bottom: 3rem; width: 2px; height: auto; transform: none; background: linear-gradient(#ff9a3d, #5b8cff 50%, #3fcb80); }
+  .road li { padding-left: 2.5rem; }
+  .road i { position: absolute; left: 0; top: .2rem; width: 1.2rem; height: 1.2rem; margin: 0; border-width: 4px; box-shadow: 0 0 0 6px rgb(var(--c) / .2), 0 0 22px 5px rgb(var(--c) / .5); }
+  .road h3 { font-size: 1.4375rem; } .road p { margin-top: .3rem; max-width: 26rem; font-size: 1.0625rem; }
+
+  /* The light points stay as a small sign of where you are */
+  .dots { right: 0; pointer-events: none; } .dots a { width: 1.125rem; height: 1.25rem; } .dots a::after { width: 5px; height: 5px; border-width: 1px; } .dots::before { right: calc(.5625rem - .5px); top: .6rem; bottom: .6rem; opacity: .6; } .dots span { display: none; }
+}
+/* Low phones: Helios has the most below its picture, so its picture is a little smaller */
+@media (max-width: 850px) and (max-height: 665px) and (orientation: portrait) { #helios .round { height: min(28svh, 64vw); } #helios .ask input { padding-block: .5rem; } #helios .pair { row-gap: 1.1rem; } #syssnap .wide { width: min(68vw, 46svh); } }
+/* Very low phones */
+@media (max-width: 850px) and (max-height: 620px) and (orientation: portrait) {
+  .chapter { padding-top: 3.9rem; } .picture { height: min(31svh, 60vw); } #koch .picture { height: min(28svh, 48vw); } .round { height: min(29svh, 70vw); } .wide { width: min(66vw, 42svh); } #syssnap .wide { width: min(60vw, 38svh); }
+  .pair { row-gap: 2.1rem; } #koch .pair { row-gap: .9rem; } #helios .round { height: min(23svh, 60vw); } .picture figcaption { font-size: .875rem; white-space: nowrap; top: calc(100% + .35rem); } .text p { font-size: 1.0625rem; margin-top: .6rem; } .buttons, .ask { margin-top: .9rem; } .button { padding-block: .65rem; }
+}
+/* A phone held sideways: picture and text stand side by side again */
+@media (max-height: 480px) and (orientation: landscape) {
+  .chapter { padding-block: 3.75rem 3rem; }
+  .pair { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) !important; column-gap: 3rem; align-items: center; }
+  .right .pair { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) !important; } .right .picture { order: 2; }
+  .picture, .round { height: 56svh; margin: 0 0 0 8vw; } #koch .picture { height: 43svh; margin: 0 0 0 8vw; } .round { margin: 0; } .wide, #syssnap .wide { width: 100%; height: auto; margin: 0; }
+  .opening { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; } .sketch { width: 100%; }
+  h1, h2, .opening h1 { font-size: 1.875rem; } .text p { font-size: 1rem; margin-top: .5rem; } .buttons, .ask { margin-top: .75rem; } .button { padding-block: .55rem; }
+  .road { grid-template-columns: repeat(3, minmax(0, 1fr)); } .road::before, .hint { display: none; }
+}
+@supports not selector(:popover-open) { .open, #drawer { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } .pulse { display: none; } }

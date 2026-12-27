@@ -1,0 +1,61 @@
+/* The small end of every page, and the two pages with the legal texts */
+.legal-end { margin-top: 2.5rem; font-size: 1rem; line-height: 1.5; color: var(--gray); text-align: center; }
+.legal-end p { margin: 0; font-size: 1rem; color: inherit; max-width: none; }
+.legal-end ul { list-style: none; margin: .25rem 0 0; padding: 0; }
+.legal-end a { display: inline-block; padding: .4rem .75rem; color: var(--gray); text-decoration: none; }
+.legal-end a:is(:hover, [aria-current]) { color: var(--white); }
+.chapter .legal-end { position: absolute; left: 0; right: 0; bottom: 1rem; margin: 0; }
+
+.lawful .law { max-width: 52rem; padding-block: 8rem 3rem; }
+.law h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+.law h2 { font-size: 1.625rem; margin: 3rem 0 0; }
+.law p, .law li { font-size: 1.125rem; line-height: 1.6; max-width: 44rem; color: #dfe1e6; }
+.law p { margin: .75rem 0 0; }
+.law ul { margin: .75rem 0 0; padding-left: 1.25rem; }
+.law li + li { margin-top: .4rem; }
+.law a { color: var(--white); text-underline-offset: .2em; overflow-wrap: anywhere; }
+.law address { font-style: normal; }
+.lawful .law::before { display: none; }
+.lawful .law > * { opacity: 1 !important; translate: none !important; }
+@media (max-width: 850px) { .lawful .law { padding-block: 6.5rem 2rem; } }
+@media print { .legal-end { display: none; } }
+
+/* The last chapter of the start page keeps room for it */
+@media (max-width: 850px) {
+  #ausblick { padding-bottom: 7rem; } #ausblick .legal-end { bottom: .4rem; font-size: .9375rem; } #ausblick .legal-end p { font-size: inherit; } #ausblick .legal-end a { padding-block: .4rem; margin-block: -.1rem; }
+  #ausblick .buttons { gap: .5rem; } #ausblick .button { padding-inline: .8rem; font-size: 1rem; }
+}
+@media (max-width: 850px) and (max-height: 700px) { #ausblick .road { gap: .8rem; margin-top: .8rem; } #ausblick .button { padding-block: .6rem; } }
+@media (max-height: 480px) and (orientation: landscape) {
+  #ausblick { padding-bottom: 2.75rem; } #ausblick .legal-end { display: flex; justify-content: center; align-items: center; gap: .75rem; } #ausblick .legal-end ul { display: flex; margin: 0; }
+}
+
+/* Contact: write directly, or use the form */
+.ways { display: grid; grid-template-columns: minmax(0, 5fr) auto minmax(0, 7fr); gap: clamp(1.5rem, 3.5vw, 4rem); align-items: stretch; max-width: 84rem; margin-inline: auto; }
+.contact .ways form { width: 100%; max-width: none; margin: 0; }
+.direct { align-self: center; } .direct p { max-width: 26rem; margin: 1.25rem 0 0; font-size: 1.125rem; }
+.contact .direct .state { margin: 1.25rem 0 0; } .direct .button { display: inline-block; overflow-wrap: anywhere; }
+.or { position: relative; display: grid; place-items: center; margin: 0; }
+.or::before { content: ''; position: absolute; inset: 0 50%; width: 1px; background: linear-gradient(transparent, rgb(179 194 255 / .55) 15%, rgb(179 194 255 / .55) 85%, transparent); }
+.or span { position: relative; padding: .75rem .25rem; font-size: 1.25rem; color: var(--node); background: #07080c; border-radius: 8px; }
+@media (max-width: 1000px) {
+  .ways { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .or::before { inset: 50% 0 auto; width: auto; height: 1px; background: linear-gradient(90deg, transparent, rgb(179 194 255 / .55) 15%, rgb(179 194 255 / .55) 85%, transparent); } .or span { padding: 0 1rem; }
+}
+@media (max-width: 850px) and (max-height: 620px) and (orientation: portrait) {
+  #ausblick { padding-bottom: 4.5rem; } #ausblick .legal-end ul { display: flex; justify-content: center; margin: 0; }
+  #ausblick .road { gap: .5rem; } #ausblick .road p { font-size: 1rem; margin-top: .1rem; line-height: 1.35; } #ausblick .buttons { margin-top: .75rem; } #ausblick .button { padding: .5rem .6rem; }
+}
+@media (max-width: 400px) { .direct .button { padding-inline: .9rem; overflow-wrap: normal; } .direct .button i { display: none; } }
+/* GitHub and LinkedIn: logo on the left, link on the right */
+.profiles { list-style: none; margin: 2.25rem 0 0; padding: 0; max-width: 26rem; }
+.profiles li + li { border-top: 1px solid rgb(179 194 255 / .22); }
+.profiles a { display: flex; align-items: center; gap: 1.1rem; margin: 0; padding: .8rem .25rem; max-width: none; color: var(--white); font-size: 1.125rem; line-height: 1.35; text-decoration: none; }
+.profiles svg { flex: none; width: 2rem; height: 2rem; fill: var(--node); transition: fill .2s, filter .2s; }
+.profiles a > span { min-width: 0; overflow-wrap: anywhere; }
+.profiles b { display: block; font-weight: 500; }
+.profiles span span { color: #c3c8d6; text-decoration: underline; text-underline-offset: .2em; }
+.profiles a:is(:hover, :focus-visible) svg { fill: var(--white); filter: drop-shadow(0 0 10px rgb(var(--glow) / .9)); }
+.profiles a:is(:hover, :focus-visible) span span { color: var(--white); }
+/* Low screens: the links stand side by side, so that the last chapter still fits */
+@media (max-height: 700px) { .chapter .legal-end ul { display: flex; justify-content: center; margin: 0; } }

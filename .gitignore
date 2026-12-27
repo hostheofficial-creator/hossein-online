@@ -1,0 +1,19 @@
+# Windows and editor files
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Never publish keys or secrets
+*.pem
+*.key
+id_*
+.env
+
+# Private project files stay outside this folder
+*.docx
+*.zip
+
+# Cloudflare on this PC
+.wrangler/
+node_modules/
+.dev.vars

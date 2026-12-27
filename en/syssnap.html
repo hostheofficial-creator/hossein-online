@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SysSnap: a whole PC at a glance | Hossein Hosseini</title>
+  <meta name="description" content="SysSnap reads a PC’s hardware, Windows, network and security, shows it all at a glance and saves a report. The SysSnap Manager keeps an eye on all PCs at once.">
+  <link rel="canonical" href="https://hossein.online/en/syssnap">
+  <link rel="alternate" hreflang="de" href="https://hossein.online/syssnap">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hossein Hosseini">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="SysSnap: a whole PC at a glance">
+  <meta property="og:description" content="SysSnap reads a PC’s hardware, Windows, network and security, shows it all at a glance and saves a report. The SysSnap Manager keeps an eye on all PCs at once.">
+  <meta property="og:url" content="https://hossein.online/en/syssnap">
+  <meta property="og:image" content="https://hossein.online/media/karten/syssnap-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SysSnap: a glass monitor with a magnifier">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="../js/language.js"></script>
+  <link rel="preload" href="../fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/legal.css">
+  <link rel="stylesheet" href="../css/manager.css">
+  <script src="../js/galaxy.js" defer></script>
+  <script src="../js/page.js" defer></script>
+  <script src="../js/manager.js" defer></script>
+</head>
+<body class="page syssnap" data-colour="blue">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header>
+    <a class="back" href="index.html#syssnap"><b>Hossein</b><span>Back to home</span></a>
+    <nav class="quick" aria-label="Go to"><a href="about.html">About me</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav>
+    <nav class="language" aria-label="Language"><a href="../syssnap.html" lang="de" hreflang="de">Deutsch</a><span aria-current="true">English</span></nav>
+    <button class="open" type="button" popovertarget="drawer" aria-label="Menu"><i></i></button>
+  </header>
+  <nav id="drawer" popover aria-label="Menu">
+    <button class="open shut" type="button" popovertarget="drawer" popovertargetaction="hide" aria-label="Close menu"><i></i></button>
+    <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About me</a></li><li><a href="syssnap.html" aria-current="page">SysSnap</a></li><li><a href="helios.html">Helios</a></li><li><a href="automations.html">Automations</a></li><li><a href="outlook.html">Outlook</a></li><li><a href="resume.html">Resume</a></li><li><a href="contact.html">Contact</a></li></ul>
+    <button class="motion" type="button">Pause motion</button>
+  </nav>
+  <main><div class="thread" aria-hidden="true"><u><i></i></u><b></b></div>
+    <section class="hero"><div class="text"><h1>One click, and the PC introduces itself</h1><p>SysSnap reads a PC’s hardware, Windows, network and security, shows it all at a glance and saves a report. The SysSnap Manager keeps an eye on all PCs at once.</p></div><div class="picture-box"><img class="melt" src="../media/syssnap.webp" width="1344" height="756" alt="Illustration for SysSnap: a glass monitor with a magnifier over the Windows symbol, surrounded by floating readouts"></div></section>
+    <section class="wrap"><h2>How I got the idea</h2><p class="origin">In my IT training I had to put the details of about ten PCs into an Excel list: name, IP address, MAC address, Windows. All by hand, one PC after another. I wanted the PC to do it by itself.</p>
+      <ol class="windows">
+        <li><div class="win"><b>PCs.xlsx</b><table><tr><th>PC</th><th>IP</th><th>MAC</th></tr><tr><td>PC-01</td><td>…21</td><td>…01</td></tr><tr><td>PC-02</td><td>…22</td><td>…02</td></tr><tr><td>PC-03</td><td></td><td></td></tr></table></div><h3>The list</h3><p>Find each value, type it in, move on to the next PC.</p></li>
+        <li><div class="win"><b>PowerShell</b><pre>PS&gt; .\Asset_Erfassung.ps1
+Hardware … done
+Network … done
+<em>Asset_PC-01.txt saved</em></pre></div><h3>The script</h3><p>A PowerShell script collects everything in under ten seconds.</p></li>
+        <li><div class="win"><b>USB stick (E:)</b><div class="file"><img src="../media/syssnap-logo.webp" width="128" height="128" alt="SysSnap logo"><p>SysSnap.exe<span>448 KB</span></p></div></div><h3>The app</h3><p>With help from Claude it becomes a C# program. Just open it.</p></li>
+      </ol></section>
+    <section class="wrap" id="demo"><h2 class="center-text">Click your way through</h2>
+      <div class="try"><div class="stage"><div class="sys" data-mode="dark" data-page="over" lang="de">
+      <div class="sys-title"><img src="../media/syssnap-logo.webp" width="128" height="128" alt="">SysSnap<svg viewBox="0 0 138 32" aria-hidden="true"><path d="M18 16h10M64.5 11.5h9v9h-9zM110.5 11.5l9 9M119.5 11.5l-9 9"/></svg></div>
+      <div class="sys-body">
+        <div class="side"><div class="mark"><img src="../media/syssnap-logo.webp" width="128" height="128" alt=""><p>SysSnap<small>PC-Steckbrief</small></p></div>
+          <div class="nav" role="group" aria-label="Seiten der App"><button type="button" data-tab="over" aria-pressed=true><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4l8 7M6.5 9.5V20h11V9.5"/></svg>Übersicht</button><button type="button" data-tab="info" aria-pressed=false><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h4l3-8 4 14 3-6h4"/></svg>Details</button><button type="button" data-tab="soft" aria-pressed=false><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Software</button><button type="button" data-tab="files" aria-pressed=false><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/></svg>Berichte</button></div>
+          <div class="acts"><button type="button" id="start"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 9A8 8 0 1 0 20 13M20 4v5h-5"/></svg>Neu scannen</button><button type="button" id="mode" data-light="Helles Design" data-dark="Dunkles Design"><svg class="i by-day" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2L19 19M5 19l1.8-1.8M17.2 6.8L19 5"/></svg><svg class="i by-night" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><span>Helles Design</span></button></div></div>
+        <div class="view">
+          <div class="pg over">
+            <div class="held"><div class="disc"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v9H3zM9 14v4M6 18h6M17.5 4H21v15h-3.5zM19 7.5h.5"/></svg></div><div><p class="name">PC-07</p><p class="model">Musterfirma Office 500  ·  Desktop-PC</p><div class="chips"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5l7-1V11.5H4zM13 4.2l7-1V11.5h-7zM4 13.5h7v7l-7-1zM13 13.5h7v8l-7-1z"/></svg>Windows 11 Pro  (Build 26100.2605)</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4.5 20.5c.8-4 3.5-6 7.5-6s6.7 2 7.5 6"/></svg>PC-07\Schulung</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3v10H4M10 7v10M13.5 7v10M17 7h3v10h-3"/></svg>SN BEISPIEL-07</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5.5l3.5 2"/></svg>läuft seit 4 Tag(e), 2 Std., 11 Min.</span></div></div>
+              <div class="safe"><div><svg class="ring-svg " viewBox="0 0 112 112" aria-hidden="true"><circle cx="56.0" cy="56.0" r="50.5" stroke-width="11"/><circle class="go" cx="56.0" cy="56.0" r="50.5" stroke-width="11" pathLength="100" style="--p:100;stroke:#5EEAB2"/></svg><p>5/5<small>Sicherheit</small></p></div><b>Alles in Ordnung</b></div></div>
+            <div class="tiles"><div class="k tile" style="--c:var(--blau)"><p><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6zM10 10h4v4h-4zM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg><b>PROZESSOR</b></p><strong>Intel Core i5-12400</strong><small>6 Kerne  ·  12 Threads</small><small>GPU: Intel UHD Graphics 730</small></div><div class="k tile" style="--c:var(--lila)"><p><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v9H3zM6 16v3M10 16v3M14 16v3M18 16v3M7 10v3M12 10v3M17 10v3"/></svg><b>ARBEITSSPEICHER</b></p><strong>16 GB</strong><small>2 Modul(e) belegt  ·  3200 MHz</small><i class="bar" style="--h:6"><i style="--p:42;background:var(--lila)"></i></i><small>9,3 GB frei</small></div><div class="k tile" style="--c:var(--tuerkis)"><p><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h18v5H3zM3 14l3-8h12l3 8M17 16.5h.5"/></svg><b>DATENTRÄGER</b></p><strong>477 GB</strong><small>Beispiel-SSD 512 GB</small><i class="bar" style="--h:6"><i style="--p:46;background:var(--tuerkis)"></i></i><small>257 GB frei</small></div><div class="k tile" style="--c:var(--gruen)"><p><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v5H9zM3 15h6v5H3zM15 15h6v5h-6zM12 9v3M6 15v-3h12v3"/></svg><b>NETZWERK</b></p><strong>192.168.10.27</strong><small>MAC 00-00-5E-00-53-07</small><small>Kabel  ·  1 Gbps</small></div></div>
+            <div class="two"><div class="k"><h4>Sicherheits-Check</h4><ul class="checks"><li class="ok"><em><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></em><b>Secure Boot</b><small>aktiviert</small><strong>OK</strong></li><li class="ok"><em><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></em><b>Virenschutz</b><small>Windows Defender, Echtzeitschutz an</small><strong>OK</strong></li><li class="ok"><em><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></em><b>Firewall</b><small>Domain: an  |  Private: an  |  Public: an</small><strong>OK</strong></li><li class="ok"><em><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></em><b>Windows-Aktivierung</b><small>Aktiviert, Kanal: Volume</small><strong>OK</strong></li><li class="ok"><em><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></em><b>Neustart</b><small>kein Neustart nötig</small><strong>OK</strong></li></ul></div><div class="k"><h4>Auslastung</h4><ul class="rings"><li><svg class="ring-svg " viewBox="0 0 116 116" aria-hidden="true"><circle cx="58.0" cy="58.0" r="52.0" stroke-width="12"/><circle class="go" cx="58.0" cy="58.0" r="52.0" stroke-width="12" pathLength="100" style="--p:42;stroke:var(--blau)"/></svg><strong>42 %</strong><b>Arbeitsspeicher</b><small>9,3 GB frei</small></li><li><svg class="ring-svg " viewBox="0 0 116 116" aria-hidden="true"><circle cx="58.0" cy="58.0" r="52.0" stroke-width="12"/><circle class="go" cx="58.0" cy="58.0" r="52.0" stroke-width="12" pathLength="100" style="--p:46;stroke:var(--blau)"/></svg><strong>46 %</strong><b>Laufwerk C:</b><small>257 GB von 476 GB frei</small></li></ul></div></div>
+          </div>
+          <div class="pg info" tabindex="0" aria-label="Details"><section class="k"><h4><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.7-8 9-4.5-1.3-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>Sicherheits-Check</h4><dl><dt>Secure Boot</dt><dd>● OK        aktiviert</dd><dt>Virenschutz</dt><dd>● OK        Windows Defender, Echtzeitschutz an</dd><dt>Firewall</dt><dd>● OK        Domain: an  |  Private: an  |  Public: an</dd><dt>Windows-Aktivierung</dt><dd>● OK        Aktiviert, Kanal: Volume</dd><dt>Neustart</dt><dd>● OK        kein Neustart nötig</dd></dl></section><section class="k"><h4><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v9H3zM9 14v4M6 18h6M17.5 4H21v15h-3.5zM19 7.5h.5"/></svg>Gerät</h4><dl><dt>PC-Name</dt><dd>PC-07</dd><dt>Hersteller</dt><dd>Musterfirma</dd><dt>Modell</dt><dd>Office 500</dd><dt>Gerätetyp</dt><dd>Desktop-PC</dd><dt>Seriennummer</dt><dd>BEISPIEL-07</dd><dt>Domäne/Arbeitsgruppe</dt><dd>Arbeitsgruppe: SCHULUNG</dd><dt>Angemeldeter Benutzer</dt><dd>PC-07\Schulung</dd></dl></section><section class="k"><h4><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6zM10 10h4v4h-4zM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>Prozessor</h4><dl><dt>CPU-Name</dt><dd>12th Gen Intel(R) Core(TM) i5-12400</dd><dt>CPU-Kerne</dt><dd>6</dd><dt>Logische Prozessoren</dt><dd>12</dd></dl></section><section class="k"><h4><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v9H3zM6 16v3M10 16v3M14 16v3M18 16v3M7 10v3M12 10v3M17 10v3"/></svg>Arbeitsspeicher</h4><dl><dt>RAM gesamt</dt><dd>16 GB</dd><dt>RAM-Geschwindigkeit</dt><dd>3200 MHz</dd><dt>RAM-Module</dt><dd>2 Modul(e) belegt</dd></dl></section><section class="k"><h4><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h18v5H3zM3 14l3-8h12l3 8M17 16.5h.5"/></svg>Datenträger</h4><dl><dt>Festplatte / SSD</dt><dd>Beispiel-SSD 512 GB  |  477 GB  |  SSD  |  NVMe  |  Zustand: Healthy</dd><dt>Freier Speicherplatz</dt><dd>257 GB</dd><dt>RAID-Konfiguration</dt><dd>Kein RAID erkannt</dd></dl></section><section class="k"><h4><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5l7-1V11.5H4zM13 4.2l7-1V11.5h-7zM4 13.5h7v7l-7-1zM13 13.5h7v8l-7-1z"/></svg>Betriebssystem</h4><dl><dt>Windows-Edition</dt><dd>Microsoft Windows 11 Pro</dd><dt>Windows-Build</dt><dd>26100.2605</dd><dt>Systemarchitektur</dt><dd>64-bit</dd><dt>Letzter Systemstart</dt><dd>14.12.2026 07:30</dd><dt>Systemlaufzeit</dt><dd>4 Tag(e), 2 Std., 11 Min.</dd></dl></section><section class="k"><h4><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v5H9zM3 15h6v5H3zM15 15h6v5h-6zM12 9v3M6 15v-3h12v3"/></svg>Netzwerk</h4><dl><dt>Netzwerkadapter</dt><dd>Beispiel-Netzwerkkarte 1 Gbit  [Ethernet]</dd><dt>IP-Adresse</dt><dd>192.168.10.27</dd><dt>MAC-Adresse</dt><dd>00-00-5E-00-53-07</dd><dt>Gateway</dt><dd>192.168.10.1</dd><dt>DNS-Server</dt><dd>192.168.10.1</dd><dt>Verbindung</dt><dd>1 Gbps, DHCP: Enabled</dd></dl></section></div>
+          <div class="pg soft"><div class="find"><label class="k"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M15.5 15.5L21 21"/></svg><input id="find" type="search" placeholder="Programm oder Hersteller suchen" aria-label="Software suchen" autocomplete="off"></label><small id="hits">17 von 17 Programmen</small></div><div class="k table" tabindex="0" aria-label="Programme"><table><thead><tr><th>Anwendung</th><th>Version</th><th>Hersteller</th></tr></thead><tbody id="programs"><tr><td>7-Zip 24.08 (x64)</td><td>24.08</td><td>Igor Pavlov</td></tr><tr><td>Adobe Acrobat Reader</td><td>24.002</td><td>Adobe</td></tr><tr><td>Cisco Packet Tracer</td><td>8.2.2</td><td>Cisco Systems, Inc.</td></tr><tr><td>Git</td><td>2.47.0</td><td>The Git Development Community</td></tr><tr><td>LibreOffice</td><td>24.8.3</td><td>The Document Foundation</td></tr><tr><td>Microsoft Edge</td><td>131.0</td><td>Microsoft Corporation</td></tr><tr><td>Microsoft OneDrive</td><td>24.226</td><td>Microsoft Corporation</td></tr><tr><td>Microsoft Teams</td><td>24295</td><td>Microsoft Corporation</td></tr><tr><td>Microsoft Visual C++ 2015-2022 (x64)</td><td>14.40</td><td>Microsoft Corporation</td></tr><tr><td>Mozilla Firefox</td><td>133.0</td><td>Mozilla</td></tr><tr><td>Mozilla Thunderbird</td><td>128.5</td><td>Mozilla</td></tr><tr><td>Notepad++</td><td>8.7.1</td><td>Notepad++ Team</td></tr><tr><td>PuTTY</td><td>0.82</td><td>Simon Tatham</td></tr><tr><td>Python 3.12</td><td>3.12.7</td><td>Python Software Foundation</td></tr><tr><td>VLC media player</td><td>3.0.21</td><td>VideoLAN</td></tr><tr><td>WinSCP</td><td>6.3.6</td><td>Martin Prikryl</td></tr><tr><td>Wireshark</td><td>4.4.2</td><td>The Wireshark developer community</td></tr></tbody></table></div><div class="k makers"><h4>Software nach Hersteller</h4><ul><li><span>Microsoft Corporation</span><i class="bar" style="--h:10"><i style="--p:100;background:var(--blau)"></i></i><b>4</b></li><li><span>Mozilla</span><i class="bar" style="--h:10"><i style="--p:50;background:var(--lila)"></i></i><b>2</b></li><li><span>Igor Pavlov</span><i class="bar" style="--h:10"><i style="--p:25;background:var(--tuerkis)"></i></i><b>1</b></li><li><span>Adobe</span><i class="bar" style="--h:10"><i style="--p:25;background:var(--gruen)"></i></i><b>1</b></li><li><span>Cisco Systems, Inc.</span><i class="bar" style="--h:10"><i style="--p:25;background:var(--neutral)"></i></i><b>1</b></li></ul></div></div>
+          <div class="pg files"><ul class="k"><li class=on><b>PC-07</b><small>18.12.2026  09:41</small></li><li><b>PC-06</b><small>18.12.2026  09:38</small></li><li><b>PC-05</b><small>18.12.2026  09:35</small></li></ul><pre class="k" tabindex="0" aria-label="Textbericht"><span class="top">╔══════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                                  ║
+║                                  ████   ████        ███  █████                                   ║
+║                                  █   █ █           █  ██    █                                    ║
+║                                  ████  █      ███  █ █ █   █                                     ║
+║                                  █     █           ██  █  █                                      ║
+║                                  █      ████        ███   █                                      ║
+║                                                                                                  ║
+║                                          PC-STECKBRIEF                                           ║
+║               Desktop-PC  ·  Microsoft Windows 11 Pro  ·  18.12.2026 09:41:07 Uhr                ║
+║                                                                                                  ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════╝
+</span>
+┌──■ AUF EINEN BLICK ──────────────────────────────────────────────────────────────────────────────┐
+│ Gerät ··················· Musterfirma Office 500                                                 │
+│ Prozessor ··············· 12th Gen Intel(R) Core(TM) i5-12400                                    │
+│ Speicher ················ 16 GB RAM  ·  477 GB Datenträger                                       │
+│ Netzwerk ················ 192.168.10.27                                                          │
+│ Benutzer ················ PC-07\Schulung                                                         │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌──■ AUSLASTUNG ───────────────────────────────────────────────────────────────────────────────────┐
+│ Arbeitsspeicher  █████████████████░░░░░░░░░░░░░░░░░░░░░░░   42 %   9,3 GB frei                   │
+│ Laufwerk C:      ██████████████████░░░░░░░░░░░░░░░░░░░░░░   46 %   257 GB von 476 GB frei        │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌──■ SICHERHEITS-CHECK ────────────────────────────────────────────────────────────────────────────┐
+│ Ergebnis         ████████████████████████████████████████ 5 von 5 in Ordnung                     │
+│                                                                                                  │
+│ Secure Boot ············· ● OK        aktiviert                                                  │
+│ Virenschutz ············· ● OK        Windows Defender, Echtzeitschutz an                        │
+│ Firewall ················ ● OK        Domain: an  |  Private: an  |  Public: an                  │
+│ Windows-Aktivierung ····· ● OK        Aktiviert, Kanal: Volume                                   │
+│ Neustart ················ ● OK        kein Neustart nötig                                        │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌──■ NETZWERK ─────────────────────────────────────────────────────────────────────────────────────┐
+│ Netzwerkadapter ········· Beispiel-Netzwerkkarte 1 Gbit  [Ethernet]                              │
+│ IP-Adresse ·············· 192.168.10.27                                                          │
+│ MAC-Adresse ············· 00-00-5E-00-53-07                                                      │
+│ Gateway ················· 192.168.10.1                                                           │
+│ Verbindung ·············· 1 Gbps, DHCP: Enabled                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘</pre></div>
+          <div class="wait" aria-hidden="true"><div class="k"><div><svg class="ring-svg " viewBox="0 0 156 156" aria-hidden="true"><circle cx="78.0" cy="78.0" r="71.0" stroke-width="14"/><circle class="go" cx="78.0" cy="78.0" r="71.0" stroke-width="14" pathLength="100" style="--p:0;stroke:var(--blau)"/></svg><p id="percent">0 %</p></div><h4>PC wird untersucht …</h4><small id="step">Abfragen werden gestartet</small></div></div>
+        </div>
+        <p class="bar-foot" id="state" role="status">Fertig in 0,7 Sekunden.   Gespeichert: E:\SysSnap\Ergebnis\Asset_PC-07_20261218_094107.txt</p>
+      </div></div></div>
+        <aside><p class="live-dot">The app is live here</p><p>Click into it and take a look around.</p><ul><li>Switch pages on the left</li><li>Start “Neu scannen”, a new scan</li><li>Choose the light or dark design</li></ul></aside></div>
+      <p class="small center-text">The app’s window, rebuilt for the browser and filled with sample data. The app itself is in German. Your PC is not being read.</p>
+      <ul class="facts"><li><b>22</b><span>queries run at the same time</span></li><li><b>0.7 seconds</b><span>measured on my own PC</span></li><li><b>448 KB</b><span>one file, runs from a USB stick too</span></li><li><b>Offline</b><span>nothing is sent to the internet</span></li></ul></section>
+    <section class="wrap pilot" id="manager">
+      <div class="pilot-head"><p class="state">New: built and running</p><h2>SysSnap Manager</h2><p>SysSnap shows one PC. The manager shows them all, live, on one screen. When something is wrong, the PC speaks up by itself.</p></div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m-home" viewBox="0 0 24 24"><path d="M4 11L12 4l8 7M6.5 9.5V20h11V9.5"/></symbol><symbol id="m-pc" viewBox="0 0 24 24"><path d="M3 5h12v9H3zM9 14v4M6 18h6M17.5 4H21v15h-3.5zM19 7.5h.5"/></symbol><symbol id="m-laptop" viewBox="0 0 24 24"><path d="M5 5h14v10H5zM2.5 19h19"/></symbol><symbol id="m-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol><symbol id="m-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/></symbol><symbol id="m-pulse" viewBox="0 0 24 24"><path d="M3 13h4l3-8 4 14 3-6h4"/></symbol><symbol id="m-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1.5 1.5M14 10a4 4 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1.5-1.5"/></symbol><symbol id="m-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5"/></symbol><symbol id="m-again" viewBox="0 0 24 24"><path d="M19.5 9A8 8 0 1 0 20 13M20 4v5h-5"/></symbol><symbol id="m-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="m-screen" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM12 16v4M8 20h8"/></symbol><symbol id="m-ok" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></symbol><symbol id="m-warn" viewBox="0 0 24 24"><path d="M12 4L2.5 20h19zM12 10v5M12 17.5h.01"/></symbol><symbol id="m-shut" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="m-disk" viewBox="0 0 24 24"><path d="M3 14h18v5H3zM3 14l3-8h12l3 8M17 16.5h.5"/></symbol><symbol id="m-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 7.7-8 9-4.5-1.3-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></symbol><symbol id="m-less" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol><symbol id="m-more" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></symbol></svg>
+      <div class="pilot-stage" hidden><div class="agent"></div><div class="link" aria-hidden="true"><i></i><b></b></div><div class="mgr"></div></div>
+      <p class="small center-text">Rebuilt for the browser so you can try it, with six invented PCs. No data is sent. The real app is in German.</p>
+      <ul class="facts"><li><b>One code</b><span>connects a PC, entered just once</span></li><li><b>15 seconds</b><span>until the PC’s next update</span></li><li><b>TLS 1.2</b><span>encrypted, only inside your own network</span></li><li><b>With consent</b><span>the PC decides whether it may be controlled</span></li></ul></section>
+    <section class="wrap promise"><p>Free. No installation.</p><span>For Windows 10 and 11. The download will be ready when this website launches. The app is not digitally signed yet, so Windows may show a warning the first time.</span></section>
+  </main>
+  <footer>
+    <a class="next-page" href="helios.html" data-colour="gold"><span>Continue to</span>Helios</a>
+    <nav aria-label="All pages"><a href="index.html">Home</a><a href="about.html">About me</a><a href="syssnap.html" aria-current="page">SysSnap</a><a href="helios.html">Helios</a><a href="automations.html">Automations</a><a href="outlook.html">Outlook</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav>
+    <button id="motion" type="button" data-pause="Pause motion" data-play="Start motion">Pause motion</button>
+    <div class="legal-end"><p>© 2026 Hossein Hosseini. All rights reserved.</p><ul><li><a href="legal-notice.html">Legal notice</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="https://github.com/hostheofficial-creator" rel="noopener">GitHub</a></li></ul></div>
+  </footer>
+</body>
+</html>
